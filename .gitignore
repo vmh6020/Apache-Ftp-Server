@@ -1,0 +1,14 @@
+# Thư mục IDE
+.idea/
+*.iml
+
+# Thư viện lớn và file nhị phân
+apache-ftpserver-1.2.1/
+apache-tomcat-11.0.11/
+ftpDemo/
+target/
+
+# File tạm thời và file log
+*.log
+*.tmp
+lệnh khởi động ftp server.txt
