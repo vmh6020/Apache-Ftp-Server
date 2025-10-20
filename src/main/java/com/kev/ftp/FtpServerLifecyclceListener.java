@@ -50,11 +50,9 @@ public class FtpServerLifecyclceListener implements ServletContextListener {
             userManagerFactory.setSqlUserAuthenticate("SELECT userpassword FROM ftp_users WHERE username='{userid}'");
             userManagerFactory.setSqlUserSelect(sqlSelectUser);
             userManagerFactory.setSqlUserSelectAll("SELECT username FROM ftp_users");
-            // Các lệnh này là bắt buộc khi vào chế độ thủ công
             userManagerFactory.setSqlUserInsert("INSERT INTO ftp_users (username, userpassword, homedirectory, enabled, writepermission) VALUES ('{userid}', '{userpassword}', '{homedirectory}', {enabled}, {writepermission})");
             userManagerFactory.setSqlUserUpdate("UPDATE ftp_users SET userpassword='{userpassword}', homedirectory='{homedirectory}', enabled={enabled}, writepermission={writepermission} WHERE username='{userid}'");
             userManagerFactory.setSqlUserDelete("DELETE FROM ftp_users WHERE username = '{userid}'");
-//          userManagerFactory.setPasswordEncryptor(new ClearTextPasswordEncryptor());
             userManagerFactory.setPasswordEncryptor(new Md5PasswordEncryptor());
 
             //giao userManagerFactory da cau hinh cho serverFactory
